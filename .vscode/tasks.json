@@ -41,6 +41,35 @@
 			],
 			"isBackground": false,
 			"problemMatcher": []
+		},
+		{
+			"label": "Temporary Git remote setup",
+			"type": "shell",
+			"command": "git",
+			"args": [
+				"remote",
+				"add",
+				"origin",
+				"https://github.com/SurajVishwakarma-tech/VPS_Approvals-Automation.git"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Temporary merge GitHub starter commit",
+			"type": "shell",
+			"command": "git",
+			"args": [
+				"pull",
+				"--no-rebase",
+				"--allow-unrelated-histories",
+				"-X",
+				"ours",
+				"origin",
+				"main"
+			],
+			"isBackground": false,
+			"problemMatcher": []
 		}
 	]
 }
