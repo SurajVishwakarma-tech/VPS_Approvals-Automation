@@ -1,0 +1,74 @@
+import org.gradle.api.GradleException
+
+plugins {
+    id 'java'
+}
+
+group = 'com.revolt.vps'
+version = '1.0.0'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(17)
+    }
+}
+
+if (project.hasProperty('customBuildDir')) {
+    layout.buildDirectory.set(file(project.property('customBuildDir')))
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation 'org.seleniumhq.selenium:selenium-java:4.27.0'
+    implementation 'org.slf4j:slf4j-simple:2.0.16'
+
+    testImplementation 'org.testng:testng:7.10.2'
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+test {
+    useTestNG {
+        suites 'src/test/resources/testng.xml'
+    }
+
+    systemProperties System.getProperties()
+            .collectEntries { k, v -> [(k.toString()): v] }
+            .findAll { k, v -> k in ['base.url', 'headless', 'user.id', 'user.password'] }
+
+    doFirst {
+        def userId = System.getProperty('user.id') ?: System.getenv('VPS_USER_ID')
+        def password = System.getProperty('user.password') ?: System.getenv('VPS_USER_PASSWORD')
+        def console = System.console()
+
+        if ((!userId?.trim() || !password?.trim()) && console == null) {
+            throw new GradleException(
+                    'VPS credentials are missing. Set VPS_USER_ID and VPS_USER_PASSWORD, or run from an interactive terminal to be prompted.'
+            )
+        }
+        if (!userId?.trim()) {
+            userId = console.readLine('VPS user ID: ')
+        }
+        if (!password?.trim()) {
+            def passwordCharacters = console.readPassword('VPS password: ')
+            password = passwordCharacters == null ? null : new String(passwordCharacters)
+        }
+        if (!userId?.trim() || !password?.trim()) {
+            throw new GradleException('Both VPS user ID and password are required.')
+        }
+
+        environment 'VPS_USER_ID', userId.trim()
+        environment 'VPS_USER_PASSWORD', password
+    }
+
+    testLogging {
+        events 'passed', 'skipped', 'failed'
+        showStandardStreams = true
+        exceptionFormat = 'full'
+    }
+}

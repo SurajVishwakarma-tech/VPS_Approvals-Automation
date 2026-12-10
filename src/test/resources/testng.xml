@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="VPS Approvals Automation Suite" verbose="1">
+    <test name="My Approvals End-to-End Flow">
+        <classes>
+            <class name="com.revolt.vps.tests.ApprovalsTest"/>
+        </classes>
+    </test>
+</suite>

@@ -1,0 +1,46 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Compile Java tests (validation)",
+			"type": "shell",
+			"command": "gradle",
+			"args": [
+				"-PcustomBuildDir=${env:TEMP}\\VPS_Approvals_Automation_build",
+				"compileTestJava"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Run VPS approvals automation",
+			"type": "shell",
+			"command": ".\\.vscode\\run-approvals.ps1",
+			"args": [],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Compile updated approval locators",
+			"type": "shell",
+			"command": "gradle",
+			"args": [
+				"-PcustomBuildDir=${env:TEMP}\\VPS_Approvals_Automation_build",
+				"compileTestJava"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Temporary Git initialization",
+			"type": "shell",
+			"command": "git",
+			"args": [
+				"init",
+				"--initial-branch=main"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		}
+	]
+}
